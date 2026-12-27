@@ -312,5 +312,47 @@ document.getElementById("burger").addEventListener("click",function(){document.g
 window.addEventListener("hashchange",function(){render(true)});
 render(true);
 </script>
+<style>/* revamp:清新健康風 */
+:root{--rv-bg:#f2f8f3;--rv-acc:#159947;--rv-acc2:#0e9aa7}
+body{background:var(--rv-bg)!important}
+header,nav{background:rgba(255,255,255,.9)!important;backdrop-filter:blur(10px);border-bottom:3px solid var(--rv-acc)!important}
+h2{position:relative} h2:after{content:"";display:block;width:64px;height:5px;border-radius:99px;background:var(--rv-acc);margin-top:.35em}
+.panel,.card,article{border-radius:20px!important;transition:transform .3s,box-shadow .3s}
+.panel:hover,.card:hover,article:hover{transform:translateY(-5px) scale(1.01);box-shadow:0 18px 36px rgba(21,153,71,.18)}
+button,.btn{border-radius:99px!important;transition:transform .2s,box-shadow .2s} button:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(21,153,71,.3)}
+.rv-bubble{position:fixed;bottom:-60px;border-radius:50%;border:2px solid rgba(14,154,167,.35);background:rgba(255,255,255,.25);pointer-events:none;z-index:1;animation:rvRise linear infinite}
+@keyframes rvRise{to{transform:translateY(-115vh) translateX(30px)}}
+
+#rv-progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--rv-acc,#c2410c);z-index:9999;transition:width .1s linear}
+#rv-marquee{overflow:hidden;white-space:nowrap;background:var(--rv-acc,#c2410c);color:#fff;font-weight:700;padding:.55em 0;letter-spacing:.08em}
+#rv-marquee span{display:inline-block;animation:rvMq 26s linear infinite}
+@keyframes rvMq{to{transform:translateX(-50%)}}
+.rv-reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv-reveal.rv-in{opacity:1;transform:none}
+.rv-count{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv-reveal{opacity:1;transform:none}}
+</style>
+<script>
+(function(){
+var bar=document.createElement('div');bar.id='rv-progress';document.body.appendChild(bar);
+addEventListener('scroll',function(){var h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+var mq=document.createElement('div');mq.id='rv-marquee';mq.innerHTML='<span>'+'除甲醛工程 · 甲醛檢測 · 入住前把關 · 光觸媒 · 臭氧處理 · 通風規劃 · 檢測報告 · '+'除甲醛工程 · 甲醛檢測 · 入住前把關 · 光觸媒 · 臭氧處理 · 通風規劃 · 檢測報告 · '+'</span>';
+var hd=document.querySelector('header'); if(hd&&hd.parentNode) hd.parentNode.insertBefore(mq,hd.nextSibling); else document.body.prepend(mq);
+var els=document.querySelectorAll('section,.panel,.card,article,h2');
+els.forEach(function(e,i){e.classList.add('rv-reveal');e.style.transitionDelay=(i%4*70)+'ms'});
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('rv-in');io.unobserve(en.target)}})},{threshold:.08});
+els.forEach(function(e){io.observe(e)});
+// count-up: pure numbers in leaf elements
+document.querySelectorAll('strong,b,.num,.v,td,span,div').forEach(function(e){
+ if(e.children.length)return; var t=e.textContent.trim(); var m=t.match(/^([\d,]+)(\+|%|項|頁|種|支|站)?$/);
+ if(!m)return; var target=parseInt(m[1].replace(/,/g,'')); if(!target||target>100000)return;
+ e.classList.add('rv-count'); var done=false;
+ var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting&&!done){done=true;var s=performance.now();
+  (function tick(n){var p=Math.min(1,(n-s)/1200);e.textContent=Math.round(target*(1-Math.pow(1-p,3))).toLocaleString()+(m[2]||'');if(p<1)requestAnimationFrame(tick)})(s);
+  io2.disconnect()}},{threshold:.4}); io2.observe(e);
+});
+for(var i=0;i<14;i++){var b=document.createElement('div');b.className='rv-bubble';var s=14+Math.random()*44;b.style.width=b.style.height=s+'px';b.style.left=Math.random()*96+'vw';b.style.animationDuration=(9+Math.random()*10)+'s';b.style.animationDelay=(-Math.random()*12)+'s';document.body.appendChild(b)}
+})();
+</script>
 </body>
 </html>
